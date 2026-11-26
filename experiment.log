@@ -1,0 +1,20 @@
+{'run': 'random', 'boards': 500, 'win': 0.0, 'safe_fraction': 0.5644225352112676, 'length': 5.164, 'timeout': 0.0}
+{'run': 'deduction', 'boards': 500, 'win': 0.674, 'safe_fraction': 0.7848450704225352, 'length': 14.944, 'timeout': 0.0}
+{"step": 8192, "seed": 1, "bonus": 0.0, "agent": "dqn", "train_seconds": 10.312683231998562, "steps_per_second": 794.3616433967029, "loss": 0.011945133942276698, "train_timeouts": 0, "win": 0.0625, "safe_fraction": 0.6985035211267605, "length": 9.0, "timeout": 0.0}
+{'run': 'dqn-sparse.seed1', 'boards': 500, 'win': 0.054, 'safe_fraction': 0.6786760563380282, 'length': 9.948, 'timeout': 0.0}
+{"step": 8192, "seed": 1, "bonus": 0.01, "agent": "dqn", "train_seconds": 9.152134148998812, "steps_per_second": 895.0917749491418, "loss": 0.04455778458759596, "train_timeouts": 0, "win": 0.03125, "safe_fraction": 0.6681338028169014, "length": 7.59375, "timeout": 0.0}
+{'run': 'dqn-shaped.seed1', 'boards': 500, 'win': 0.034, 'safe_fraction': 0.6596901408450705, 'length': 8.36, 'timeout': 0.0}
+{"step": 8192, "seed": 1, "bonus": 0.0, "agent": "ppo", "train_seconds": 10.911580916000275, "steps_per_second": 750.7619714378511, "loss": -0.024495301768183708, "train_timeouts": 0, "win": 0.0, "safe_fraction": 0.6897007042253521, "length": 4.9375, "timeout": 0.0}
+{'run': 'ppo-sparse.seed1', 'boards': 500, 'win': 0.0, 'safe_fraction': 0.5918028169014085, 'length': 5.12, 'timeout': 0.0}
+{"step": 8192, "seed": 2, "bonus": 0.0, "agent": "dqn", "train_seconds": 9.186133494999012, "steps_per_second": 891.7788974501378, "loss": 0.007270331924473794, "train_timeouts": 0, "win": 0.09375, "safe_fraction": 0.7068661971830985, "length": 9.9375, "timeout": 0.0}
+{'run': 'dqn-sparse.seed2', 'boards': 500, 'win': 0.06, 'safe_fraction': 0.7241971830985915, 'length': 10.056, 'timeout': 0.0}
+{"step": 8192, "seed": 2, "bonus": 0.01, "agent": "dqn", "train_seconds": 8.82656593900083, "steps_per_second": 928.1072680602823, "loss": 0.054610473329375964, "train_timeouts": 0, "win": 0.03125, "safe_fraction": 0.6993838028169015, "length": 9.09375, "timeout": 0.0}
+{'run': 'dqn-shaped.seed2', 'boards': 500, 'win': 0.026, 'safe_fraction': 0.685661971830986, 'length': 9.106, 'timeout': 0.0}
+{"step": 8192, "seed": 2, "bonus": 0.0, "agent": "ppo", "train_seconds": 10.531840979001572, "steps_per_second": 777.8317215701645, "loss": -0.03441192954778671, "train_timeouts": 0, "win": 0.0, "safe_fraction": 0.5669014084507042, "length": 4.875, "timeout": 0.0}
+{'run': 'ppo-sparse.seed2', 'boards': 500, 'win': 0.0, 'safe_fraction': 0.5725915492957747, 'length': 5.172, 'timeout': 0.0}
+{"step": 8192, "seed": 3, "bonus": 0.0, "agent": "dqn", "train_seconds": 9.407789240999591, "steps_per_second": 870.7678063512388, "loss": 0.012787779225163831, "train_timeouts": 0, "win": 0.03125, "safe_fraction": 0.6465669014084507, "length": 7.90625, "timeout": 0.0}
+{'run': 'dqn-sparse.seed3', 'boards': 500, 'win': 0.024, 'safe_fraction': 0.6814647887323944, 'length': 9.33, 'timeout': 0.0}
+{"step": 8192, "seed": 3, "bonus": 0.01, "agent": "dqn", "train_seconds": 8.492011067000021, "steps_per_second": 964.6713758810483, "loss": 0.07536179137969157, "train_timeouts": 0, "win": 0.0625, "safe_fraction": 0.7922535211267606, "length": 10.09375, "timeout": 0.0}
+{'run': 'dqn-shaped.seed3', 'boards': 500, 'win': 0.018, 'safe_fraction': 0.6831830985915492, 'length': 8.432, 'timeout': 0.0}
+{"step": 8192, "seed": 3, "bonus": 0.0, "agent": "ppo", "train_seconds": 10.195972772999085, "steps_per_second": 803.4544797622456, "loss": -0.013565544970333576, "train_timeouts": 0, "win": 0.0, "safe_fraction": 0.5123239436619719, "length": 4.375, "timeout": 0.0}
+{'run': 'ppo-sparse.seed3', 'boards': 500, 'win': 0.0, 'safe_fraction': 0.5566197183098591, 'length': 5.114, 'timeout': 0.0}
