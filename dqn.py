@@ -28,10 +28,21 @@ def masked_values(q, legal):
     return q.masked_fill(~legal, -torch.inf)
 
 
-def train(env, steps, seed, callback):
+def transform_replay(states, actions, successors, turn, flip):
+    """One rigid transformation for states, actions and next states together."""
+    index = np.arange(81).reshape(9, 9)
+    def transform(batch):
+        result = np.rot90(batch, turn, axes=(1, 2))
+        return np.ascontiguousarray(np.flip(result, axis=2) if flip else result)
+    mapping = transform(index[None]).ravel()
+    return transform(states), np.argsort(mapping)[actions], transform(successors)
+
+
+def train(env, steps, seed, callback, ramp=None, augment=False):
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     sampler = random.Random(seed)
+    symmetry_rng = np.random.default_rng(seed)
     net = QNet()
     target = copy.deepcopy(net)
     optimizer = torch.optim.Adam(net.parameters(), lr=.0005)
@@ -41,7 +52,7 @@ def train(env, steps, seed, callback):
     timeouts = 0
     for step in range(1, steps+1):
         mask = info["action_mask"]
-        epsilon = max(.05, 1 - .95*step/(steps*.75))
+        epsilon = max(.05, 1 - .95*step/(ramp or steps*.75))
         if rng.random() < epsilon:
             action = int(rng.choice(np.flatnonzero(mask)))
         else:
@@ -55,6 +66,10 @@ def train(env, steps, seed, callback):
         if len(replay) >= 128 and step % 4 == 0:
             states, actions, rewards, successors, terminals = map(
                 np.asarray, zip(*sampler.sample(replay, 32)))
+            if augment:
+                transform = int(symmetry_rng.integers(8))
+                states, actions, successors = transform_replay(
+                    states, actions, successors, transform % 4, transform >= 4)
             states, successors = map(torch.from_numpy, (states, successors))
             with torch.no_grad():
                 legal = successors[..., 0].reshape(-1, 81).bool()

@@ -76,6 +76,8 @@ def main():
     torch.set_num_threads(1)
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="command", required=True)
+    import round_two
+    round_two.add_arguments(sub.add_parser("round-two", help="reproduce the follow-up benchmark"))
     b = sub.add_parser("boards")
     b.add_argument("split", choices=["validation","test"])
     b.add_argument("n", type=int, choices=range(1,1001), metavar="1..1000")
@@ -98,7 +100,9 @@ def main():
     g = sub.add_parser("plot")
     g.add_argument("folder")
     args = p.parse_args()
-    if args.command == "boards":
+    if args.command == "round-two":
+        round_two.run(args)
+    elif args.command == "boards":
         generate(args.out, args.split, args.n)
     elif args.command == "train":
         train(args)

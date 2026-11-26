@@ -13,6 +13,11 @@ class Baseline:
         covered = set(map(int, np.flatnonzero(mask)))
         if self.kind == "random":
             return int(self.rng.choice(sorted(covered)))
+        safe, guesses = self.candidates(obs, mask)
+        return int(self.rng.choice(sorted(safe or guesses)))
+
+    def candidates(self, obs, mask):
+        covered = set(map(int, np.flatnonzero(mask)))
         clues = obs.reshape(81, 10).argmax(axis=1) - 1
         while True:
             old = len(self.flags)
@@ -27,4 +32,4 @@ class Baseline:
                     self.flags.update(unknown)
             if old == len(self.flags):
                 break
-        return int(self.rng.choice(sorted(safe or (covered - self.flags))))
+        return safe, covered - self.flags

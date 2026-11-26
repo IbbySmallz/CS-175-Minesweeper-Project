@@ -50,3 +50,7 @@ Each *.boards.csv row records board seed, win, safe cells / 71, clicks, decision
 ## Credits
 
 Game, encoding, rule baseline, DQN integration and experiment code were prepared as a reference for team review. DQN follows Mnih et al., *Human-level control through deep reinforcement learning* (2015). PPO follows Schulman et al., *Proximal Policy Optimization Algorithms* (2017). PPO optimization and categorical masking come from [SB3-Contrib MaskablePPO](https://sb3-contrib.readthedocs.io/en/master/modules/ppo_mask.html) and [Stable-Baselines3](https://github.com/DLR-RM/stable-baselines3), both MIT licensed. The dependencies include Gymnasium, NumPy, PyTorch and Matplotlib under their respective licenses.
+
+## Follow-up experiment
+
+See [ROUND_TWO.md](ROUND_TWO.md) for the longer matched run, spatial agents, visible-constraint solver, hybrid comparisons and reproduction commands.

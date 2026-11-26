@@ -1,0 +1,10 @@
+{
+  "sparse": 65536,
+  "shaped": 65536,
+  "augmented": 65536,
+  "best": "augmented",
+  "sym": 1,
+  "ppo": 32768,
+  "pure_rl": "symmetry-augmented",
+  "risk_tie": "risk-corner"
+}
