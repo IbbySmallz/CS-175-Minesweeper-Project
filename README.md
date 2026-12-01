@@ -32,8 +32,16 @@ python experiment.py eval random test.json work/random.csv
 python experiment.py eval deduction test.json work/deduction.csv
 python experiment.py demo dqn results/test.json --checkpoint results/dqn-sparse.seed1.pt
 python experiment.py demo deduction results/test.json
+python experiment.py demo deduction results/test.json --video demo.gif
+python experiment.py videos round2/test.json --out-dir policy-videos
 python experiment.py plot results
 ```
+
+`demo --video path.gif` saves the single-board demo as an animated GIF. It shows
+the board after each move and reveals mine locations in the final frame.
+`videos` saves individually labeled GIFs for the benchmark's baselines, learned
+policies, and hybrids. By default it uses board 193 (index 192) from the shared
+round-two test set so policy clips are directly comparable.
 
 ## Code walkthrough
 

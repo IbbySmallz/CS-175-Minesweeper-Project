@@ -42,7 +42,7 @@ def show(obs):
     print("\n".join(" ".join(row) for row in symbols[obs.argmax(-1)]))
 
 
-def evaluate(policy, boards, playback=False):
+def evaluate(policy, boards, playback=False, video_path=None, policy_label="Minesweeper"):
     rows = []
     env = Mines()
     for board in boards:
@@ -51,14 +51,23 @@ def evaluate(policy, boards, playback=False):
         agent = Baseline(policy, seed) if isinstance(policy, str) else policy
         env.reset(seed=seed, options={"layout": board["mines"]})
         action = CENTER
+        states = []
+        actions = []
         while True:
             obs, _, end, timeout, info = env.step(action)
+            if video_path is not None:
+                states.append(env.visible.copy())
+                actions.append(action)
             if playback:
                 print(f"Move {env.steps}: row {action//9+1}, col {action%9+1}")
                 show(obs)
             if end or timeout:
                 break
             action = agent.act(obs, info["action_mask"])
+        if video_path is not None:
+            from video import save_gif
+            save_gif(video_path, states, actions, env.hidden, info["won"], timeout,
+                     policy_label)
         rows.append(dict(board_seed=seed, win=int(info["won"]), safe_fraction=info["safe"]/71,
                          length=env.steps, decisions=env.steps-1, timeout=int(timeout),
                          seconds=time.perf_counter()-start))

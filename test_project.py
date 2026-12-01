@@ -100,6 +100,17 @@ class Rules(unittest.TestCase):
             generate(path,"validation",8)
             self.assertTrue(all(partition(b["mines"])=="validation" for b in read_boards(path)))
 
+    def test_demo_can_save_gif(self):
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as directory:
+            boards = [{"seed": 1, "mines": list(range(30, 40))}]
+            path = Path(directory) / "demo.gif"
+            evaluate("deduction", boards, video_path=path)
+            with Image.open(path) as gif:
+                self.assertEqual(gif.format, "GIF")
+                self.assertGreater(gif.n_frames, 1)
+
 
 if __name__ == "__main__":
     unittest.main()

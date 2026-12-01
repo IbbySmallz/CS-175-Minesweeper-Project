@@ -97,8 +97,14 @@ def main():
         e.add_argument("--checkpoint")
         if name == "eval":
             e.add_argument("out")
+        else:
+            e.add_argument("--video", help="save the demo as an animated GIF")
     g = sub.add_parser("plot")
     g.add_argument("folder")
+    v = sub.add_parser("videos", help="save labeled GIFs for the benchmark policies")
+    v.add_argument("boards", nargs="?", default="round2/test.json")
+    v.add_argument("--out-dir", default="policy-videos")
+    v.add_argument("--board-index", type=int, default=192)
     args = p.parse_args()
     if args.command == "round-two":
         round_two.run(args)
@@ -109,11 +115,15 @@ def main():
     elif args.command == "plot":
         from plots import render
         render(Path(args.folder))
+    elif args.command == "videos":
+        from policy_videos import generate
+        generate(args.boards, args.out_dir, args.board_index)
     else:
         policy = load_policy(args.agent, args.checkpoint)
         boards = read_boards(args.boards)
         rows = evaluate(policy, boards[:1] if args.command=="demo" else boards,
-                        playback=args.command=="demo")
+                        playback=args.command=="demo",
+                        video_path=args.video if args.command=="demo" else None)
         if args.command=="eval":
             write_csv(args.out, rows)
         print(json.dumps(summary(rows)))
