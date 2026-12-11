@@ -1,0 +1,9 @@
+driver,seed,games,opportunities,original_safe,stronger_safe,win,fatal_miss,timeout
+original,1,256,1713,689,1363,10,195,0
+original,2,256,1796,815,1307,10,208,0
+original,3,256,1665,601,1332,10,203,0
+original,all,768,5174,2105,4002,30,606,0
+stronger,1,256,2636,974,1948,58,158,0
+stronger,2,256,2229,975,1463,50,153,0
+stronger,3,256,2517,645,1918,59,143,0
+stronger,all,768,7382,2594,5329,167,454,0

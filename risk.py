@@ -73,7 +73,11 @@ def assignments(cells, equations, remaining, budget):
 
 
 def lowest_risk(obs, candidates, flags, limit=20000):
-    """Return tied minimum-risk candidates; common denominator cancels."""
+    return minimum_risk_detail(obs, candidates, flags, limit)[0]
+
+
+def minimum_risk_detail(obs, candidates, flags, limit=20000):
+    """Return the tied cells, mine-placement count and total placement count."""
     clues = obs.reshape(81, 10).argmax(1) - 1
     remaining = 10 - len(flags)
     equations = {}
@@ -123,4 +127,4 @@ def lowest_risk(obs, candidates, flags, limit=20000):
     if not suffix.get(remaining, 0):
         raise ValueError("Inconsistent visible constraints")
     minimum = min(weights.values())
-    return {v for v, w in weights.items() if w == minimum}
+    return {v for v, w in weights.items() if w == minimum}, minimum, suffix[remaining]
