@@ -1,0 +1,10 @@
+numpy==2.3.5
+gymnasium==1.4.0
+matplotlib==3.10.8
+torch==2.15.0
+stable-baselines3==2.9.2
+sb3-contrib==2.9.2
+
+ipykernel
+nbconvert
+notebook

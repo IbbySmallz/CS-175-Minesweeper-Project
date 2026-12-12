@@ -1,3 +1,7 @@
+## Final project submission
+
+[Run the notebook](project/project.ipynb) · [Saved HTML output](project/project.html) · [Submission guide and file index](project/README.md) · [Individual contributions](project/CONTRIBUTIONS.md)
+
 # Learning to Play Minesweeper with Deep Reinforcement Learning
 
 Standalone reference implementation for the revised UC Irvine CS 175 proposal. The workspace contained no team checkout. Integrate the modules with the team's repository after review. The experiment is CPU-only, with final checkpoints, actual board layouts and per-board outcomes in `results/`. See [RESULTS.md](RESULTS.md) for the measured comparison.
